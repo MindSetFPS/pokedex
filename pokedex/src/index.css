@@ -1,0 +1,77 @@
+:root {
+  background-color: #0f172a;
+  color: #f8fafc;
+}
+
+body {
+  margin: 0;
+}
+
+.pokemon-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+  /* Mobile: 1 card */
+}
+
+@media (min-width: 768px) {
+  .pokemon-grid {
+    grid-template-columns: repeat(3, 1fr);
+    /* Tablet: 3 cards */
+  }
+}
+
+@media (min-width: 1200px) {
+  .pokemon-grid {
+    grid-template-columns: repeat(6, 1fr);
+    /* Desktop: 6 cards */
+  }
+}
+
+.pokemon-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 1rem;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.pokemon-card:hover {
+  border-color: #6366f1;
+  transform: translateY(-4px);
+}
+
+.pokemon-card img {
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.pokemon-card p {
+  margin-top: 1rem;
+  text-transform: capitalize;
+  font-weight: 600;
+  color: #e2e8f0;
+  font-size: 1.1rem;
+}
+
+h1 {
+  text-align: center;
+  color: #6366f1;
+  font-size: 3.5rem;
+  margin-bottom: 3rem;
+  text-shadow: 0 0 30px rgba(99, 102, 241, 0.4);
+  font-weight: 800;
+  font-family: "Pixelify Sans", sans-serif;
+}
+
+.pixelify-sans-400 {
+  font-family: "Pixelify Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}

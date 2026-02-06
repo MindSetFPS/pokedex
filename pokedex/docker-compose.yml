@@ -1,0 +1,23 @@
+services:
+  mysqldb:
+    image: mysql:8.0 # Use a specific version, e.g., 8.0
+    container_name: mysqldb
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: your_strong_password
+      MYSQL_DATABASE: my_database
+    volumes:
+      - mysqlDbVolume:/var/lib/mysql # Persist data in a named volume
+    restart: always
+
+  adminer:
+    image: adminer
+    container_name: adminer_ui
+    ports:
+      - "8080:8080" # Access Adminer at http://localhost:8080
+    restart: always
+
+volumes:
+  mysqlDbVolume:
+
